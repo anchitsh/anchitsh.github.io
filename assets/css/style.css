@@ -1125,3 +1125,14 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
 }
+
+.item .item-wrap > .work-info .work-desc {
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #fff;
+}
+
+/* Cards with no page: keep the title reveal, drop the click cues. */
+.item .item-wrap.item-wrap--static { cursor: default; }
+.item .item-wrap.item-wrap--static:hover img { filter: none; transform: none; }

@@ -101,7 +101,7 @@
 float size = lerp(0.14, 0.4, r2.x * r2.y)
            * saturate((cover - h * 0.95) * 5.0);</code></pre>
 <p>A small C# script sets that value based on what you're doing. It treats you as outside when a ray cast straight up from the camera hits nothing. Out there, your glasses get fully wet in about 25 seconds, and they dry in about 8 once you're indoors. Looking straight up gets them wet twice as fast, and looking straight down a quarter as fast. An open umbrella keeps them dry until you look up past 35 degrees. The umbrella tilts with your view, so from there its cover fades out, and past 60 it doesn't help at all.</p>
-<figure class="project-figure"><img src="assets/img/farsight/techart/farsight-glasses-umbrella.webp" alt="Rain beads on the lenses, the umbrella opens and the lenses dry" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Drops build up, the umbrella opens, and the glasses clear.</figcaption></figure>
+<figure class="project-figure" id="umbrella"><img src="assets/img/farsight/techart/farsight-glasses-umbrella.webp" alt="Rain beads on the lenses, the umbrella opens and the lenses dry" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Drops build up, the umbrella opens, and the glasses clear.</figcaption></figure>
 
 <p>The diagrams and step-by-step frames were rendered with a Python port of the shader, run on frames from the game. The split image at the top and the umbrella clip were captured in Unity.</p>
 
