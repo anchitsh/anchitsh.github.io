@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fears to Fathom · Lead developer case study · Anchit Sharma</title>
+<meta name="description" content="Lead developer on Fears to Fathom Episodes 4 and 5 at Rayll Studios: team, gameplay and AI systems, PS5 and mobile ports.">
+<meta property="og:title" content="Fears to Fathom · Lead developer case study · Anchit Sharma">
+<meta property="og:description" content="Lead developer on Fears to Fathom Episodes 4 and 5 at Rayll Studios: team, gameplay and AI systems, PS5 and mobile ports.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anchitsh.github.io/fears-to-fathom.html">
+<meta property="og:image" content="https://anchitsh.github.io/assets/img/f2f-ironbark-tower.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anchitsh.github.io/fears-to-fathom.html">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Anchit Sharma <span>· Unity engineer &amp; technical artist</span></a>
+<nav class="nav" aria-label="Main">
+<a href="index.html#work" aria-current="page">Work</a>
+<a href="Farsight.html#breakdowns" class="opt">Tech art</a>
+<a href="index.html#experiments" class="opt">Experiments</a>
+<a href="index.html#contact">Contact</a>
+</nav></div></header>
+<main id="main"><div class="wrap">
+<div class="cs-head">
+<a class="crumb" href="index.html#work">← Work</a>
+<div class="eyebrow">Commercial case study · Shipped</div>
+<h1>Fears to Fathom</h1>
+<p class="lede">Lead developer at Rayll Studios on Ironbark Lookout and Woodbury Getaway, episodes four and five of a first-person horror anthology. I owned engine-side development, grew the team from two people to eight, led the PS5 port of Ironbark Lookout and the iOS and Android ports of two earlier episodes.</p>
+<dl class="facts">
+<div><dt>Role</dt><dd>Lead Developer</dd></div>
+<div><dt>Studio · Dates</dt><dd>Rayll Studios · Apr 2023 to Aug 2025</dd></div>
+<div><dt>Tech</dt><dd>Unity · C# · HLSL · Jira</dd></div>
+<div><dt>Platforms</dt><dd>PC (Steam) · PS5 · iOS · Android</dd></div>
+</dl>
+<figure class="hero-media"><img src="assets/img/F2F.webp" alt="Fears to Fathom: Ironbark Lookout gameplay" decoding="async"></figure>
+</div>
+<div class="cs">
+<aside class="toc" aria-label="On this page">
+<a href="#outcomes">Outcomes</a><a href="#team">Team &amp; production</a><a href="#engineering">Gameplay &amp; systems</a><a href="#ports">Porting</a><a href="#episodes">The episodes</a>
+</aside>
+<article class="prose">
+<h2 id="outcomes">Outcomes</h2>
+<div class="stats">
+<div><b>Very Positive</b><span>Ironbark Lookout on Steam: 92% of 3,300+ reviews</span></div>
+<div><b>4.5 ★</b><span>Ironbark Lookout on PS5: 4,100+ ratings</span></div>
+<div><b>Very Positive</b><span>Woodbury Getaway on Steam: 84% of 1,700+ reviews</span></div>
+<div><b>Best Gameplay</b><span>Woodbury Getaway, IGDC 2024</span></div>
+</div>
+<p>Review figures are from the Steam store and PlayStation Store pages at the time of writing. The series has drawn over 100 million views across YouTube and TikTok from creators playing it.</p>
+
+<h2 id="team">Team &amp; production</h2>
+<ul>
+<li><strong>Built the team.</strong> Hired six people, taking development from two of us to eight, and led that team through development, both launches and post-launch patches.</li>
+<li><strong>Ran production.</strong> Sprint planning and daily stand-ups; split, prioritised and tracked the team's tasks so each episode held its release schedule.</li>
+<li><strong>Owned engine-side development</strong> across both episodes, from feature implementation to asset integration and launch polish.</li>
+</ul>
+
+<h2 id="engineering">Gameplay &amp; systems engineering</h2>
+<ul>
+<li><strong>Gameplay and AI systems</strong> built to carry each episode's pacing and horror beats.</li>
+<li><strong>Interaction and UI.</strong> The interactions a narrative horror game runs on, plus their UI flows.</li>
+<li><strong>Fishing in Woodbury Getaway</strong>, including rope physics, built under a tight production deadline.</li>
+<li><strong>Shaders and effects</strong> in HLSL, plus asset integration and launch polish.</li>
+</ul>
+
+<h2 id="ports">Porting</h2>
+<h3>PS5 · Ironbark Lookout</h3>
+<p>Led the PlayStation 5 port after the PC launch, bringing the PC build to console. The PS5 version supports DualSense vibration and trigger effects.</p>
+<h3>iOS &amp; Android · Home Alone and Norwood Hitchhike</h3>
+<p>Owned both mobile ports end to end: scoped what had to change, planned the optimisation work and took the builds through to store release.</p>
+<ul>
+<li>Touch gestures and on-screen controls replacing mouse and keyboard.</li>
+<li>Cut asset, texture, script and draw-call cost with LODs, mesh combining and texture atlases.</li>
+<li>Object pooling and Addressables to keep memory and loading in check on lower-end Android devices; Norwood's terrain-heavy scenes needed the most work.</li>
+</ul>
+<p>Both mobile releases were live on iOS and Android for several months before the studio discontinued them.</p>
+
+<h2 id="episodes">The episodes</h2>
+<h3>Ironbark Lookout (2023)</h3>
+<p>A fire lookout's new posting in a state park. PC, then PS5.</p>
+<div class="gallery">
+<img src="assets/img/f2f-ironbark-tower.jpg" alt="Ironbark Lookout tower" loading="lazy">
+<img src="assets/img/f2f-ironbark-drive.jpg" alt="Ironbark Lookout drive" loading="lazy">
+<img src="assets/img/f2f-ironbark-diner.jpg" alt="Ironbark Lookout diner" loading="lazy">
+</div>
+<h3>Woodbury Getaway (2024)</h3>
+<p>A weekend rental with college friends. PC.</p>
+<figure><img src="assets/img/F2FEP5.webp" alt="Woodbury Getaway gameplay" loading="lazy"></figure>
+<div class="gallery">
+<img src="assets/img/f2f-woodbury-elevator.jpg" alt="Woodbury elevator" loading="lazy">
+<img src="assets/img/f2f-woodbury-drive.jpg" alt="Woodbury drive" loading="lazy">
+<img src="assets/img/f2f-woodbury-pizza.jpg" alt="Woodbury pizza" loading="lazy">
+</div>
+<h3>Mobile ports</h3>
+<div class="gallery">
+<img src="assets/img/f2f-norwood-gas-station.jpg" alt="Norwood Hitchhike" loading="lazy">
+<img src="assets/img/f2f-homealone-porch.jpg" alt="Home Alone" loading="lazy">
+<img src="assets/img/f2f-norwood-clerk.jpg" alt="Norwood Hitchhike clerk" loading="lazy">
+</div>
+<h3>Credits</h3>
+<div class="gallery">
+<img src="assets/img/Ep4Credits.jpg" alt="Ironbark Lookout credits" loading="lazy">
+<img src="assets/img/Ep5Credits.jpg" alt="Woodbury Getaway credits" loading="lazy">
+<img src="assets/img/Ep2Credits.jpg" alt="Norwood Hitchhike credits" loading="lazy">
+</div>
+<p><a href="https://store.steampowered.com/app/2506160/" rel="noopener">Ironbark Lookout on Steam</a> · <a href="https://store.steampowered.com/app/2961530/" rel="noopener">Woodbury Getaway on Steam</a> · <a href="https://store.playstation.com/concept/10011662" rel="noopener">Ironbark Lookout on PlayStation Store</a></p>
+<div class="pager"><a href="Farsight.html"><span>← Previous case study</span>Farsight</a><a class="next" href="super-leap-day.html"><span>Next case study →</span>Super Leap Day</a></div>
+</article></div>
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Anchit Sharma · Unity engineer &amp; technical artist · India (IST), remote</div>
+<ul>
+<li><a href="mailto:anchitsharma11@gmail.com">Email</a></li>
+<li><a href="https://www.linkedin.com/in/anchit-sh/" rel="noopener">LinkedIn</a></li>
+<li><a href="https://anchitsh.itch.io/" rel="noopener">itch.io</a></li>
+<li><a href="https://twitter.com/NooriGames" rel="noopener">X</a></li>
+</ul></div></footer>
+<script>
+document.querySelectorAll('.ba').forEach(function (el) {
+  var after = el.querySelector('.after'), bar = el.querySelector('.bar');
+  function set(x) { var r = el.getBoundingClientRect(); var p = Math.min(100, Math.max(0, (x - r.left) / r.width * 100));
+    after.style.clipPath = 'inset(0 0 0 ' + p + '%)'; bar.style.left = p + '%'; }
+  var down = false;
+  el.addEventListener('pointerdown', function (e) { down = true; set(e.clientX); });
+  window.addEventListener('pointerup', function () { down = false; });
+  el.addEventListener('pointermove', function (e) { if (down || e.pointerType === 'mouse') set(e.clientX); });
+});
+</script>
+</body>
+</html>

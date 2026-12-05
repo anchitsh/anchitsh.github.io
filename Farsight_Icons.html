@@ -1,136 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Farsight - SDF Morphing Icons</title>
-  <meta content="How the floating interaction icons in Farsight work: SDF shapes that morph from a dot into a glyph as you approach." name="description">
-  <meta property="og:title" content="SDF Morphing Icons | Anchit Sharma">
-  <meta property="og:description" content="How the floating interaction icons in Farsight work: SDF shapes that morph from a dot into a glyph as you approach.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://anchitsh.github.io/Farsight_Icons.html">
-  <meta property="og:image" content="https://anchitsh.github.io/assets/img/farsight/techart/farsight-floating-icon.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SDF Morphing Icons | Anchit Sharma">
-  <meta name="twitter:description" content="How the floating interaction icons in Farsight work: SDF shapes that morph from a dot into a glyph as you approach.">
-  <meta name="twitter:image" content="https://anchitsh.github.io/assets/img/farsight/techart/farsight-floating-icon.webp">
-  <link rel="canonical" href="https://anchitsh.github.io/Farsight_Icons.html">
-
-  <!-- Favicons -->
-  <link href="favicon.ico" rel="icon">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/line-awesome/css/line-awesome.min.css" rel="stylesheet">
-  <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css?v=20261107144100" rel="stylesheet">
-
-  <style>
-    .project-figure figcaption { color: #5b6b76; font-size: 14px; line-height: 1.55; margin-top: 10px; text-align: center; }
-    .project-copy pre { background: #f1f3f4; border: 1px solid #d7dcdf; border-radius: 4px; color: #172b39; font-size: 13px; line-height: 1.55; margin: 0 0 28px; overflow-x: auto; padding: 16px 18px; }
-    .project-copy code { font-family: SFMono-Regular, Menlo, Consolas, monospace; }
-    .project-copy p code { background: #f1f3f4; border-radius: 3px; font-size: 14px; padding: 1px 5px; }
-    .figure-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
-    .figure-row img { display: block; height: auto; width: 100%; image-rendering: pixelated; }
-    .diagram { display: block; height: auto; margin: 0 auto; max-width: 100%; }
-    @media (max-width: 575px) { .figure-row { grid-template-columns: 1fr; } }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDF Morphing Icons · Farsight technical breakdown · Anchit Sharma</title>
+<meta name="description" content="Interaction hints that grow from a dot into a glyph as you approach, living in the world.">
+<meta property="og:title" content="SDF Morphing Icons · Farsight technical breakdown · Anchit Sharma">
+<meta property="og:description" content="Interaction hints that grow from a dot into a glyph as you approach, living in the world.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anchitsh.github.io/Farsight_Icons.html">
+<meta property="og:image" content="https://anchitsh.github.io/assets/img/farsight/techart/farsight-floating-icon.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anchitsh.github.io/Farsight_Icons.html">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Anchit Sharma <span>· Unity engineer &amp; technical artist</span></a>
+<nav class="nav" aria-label="Main">
+<a href="index.html#work">Work</a>
+<a href="Farsight.html#breakdowns" aria-current="page" class="opt">Tech art</a>
+<a href="index.html#experiments" class="opt">Experiments</a>
+<a href="index.html#contact">Contact</a>
+</nav></div></header>
+<main id="main">
+<div class="wrap">
+<div class="cs-head">
+<a class="crumb" href="Farsight.html#breakdowns">← Farsight / technical breakdowns (7 of 10)</a>
+<div class="eyebrow">SDF UI & editor tool</div>
+<h1>SDF Morphing Icons</h1>
+<p class="lede">Interaction hints that grow from a dot into a glyph as you approach, living in the world.</p>
+<dl class="facts">
+<div><dt>Project</dt><dd><a href="Farsight.html">Farsight</a> (PC, in development)</dd></div>
+<div><dt>My role</dt><dd>Designed and built it</dd></div>
+<div><dt>Tech</dt><dd>Unity · HLSL · C# editor</dd></div>
+<div><dt>Key point</dt><dd>Editor SDF baker · redraw only on change</dd></div>
+</dl>
+<figure class="hero-media"><img src="assets/img/farsight/techart/farsight-floating-icon.webp" alt="A floating icon on a door morphing from a dot into an eye" decoding="async"></figure>
+</div>
+<div class="cs">
+<aside class="toc" aria-label="On this page"><a href="#glance">At a glance</a><a href="#the-goal">The goal</a><a href="#how-it-works">How it works</a><a href="#1-dot-to-glyph">1. Dot to glyph</a><a href="#2-living-in-the-world">2. Living in the world</a></aside>
+<article class="prose">
+<div class="glance" id="glance"><dl><dt>Problem</dt><dd>Show what's interactable without covering the screen in UI: quiet from far away, specific up close, and part of the room.</dd><dt>Approach</dt><dd>Signed distance fields baked by an editor tool into a 256 px-per-icon atlas. The shader blends a circle's distance with the icon's, folding the field (abs) mid-morph for the ring, with fwidth anti-aliasing.</dd><dt>Performance</dt><dd>The morph is drawn into a 192 px texture only when it changes. Cards are world-space billboards sized in screen pixels, depth-tested, so no line-of-sight raycasts are needed.</dd></dl></div>
 
-  <!-- ======= Navbar ======= -->
-  <nav class="navbar navbar-light custom-navbar">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Anchit Sharma.</a>
-    </div>
-  </nav>
 
-  <main id="main"><section class="section project-page"><div class="container project-shell">
-<a href="index.html#tech-art" class="project-back">Home</a><header class="project-header"><div class="project-heading"><h1>SDF Morphing Icons</h1></div>
-<dl class="project-facts">
-<dt>Project:</dt>
-<dd><a href="Farsight.html">Farsight</a></dd>
-<dt>Year:</dt>
-<dd>2026</dd>
-<dt>Type:</dt>
-<dd>SDF shader, UI</dd>
-<dt>Tech:</dt>
-<dd>Unity, HLSL, C#</dd>
-</dl></header><article class="project-copy project-writeup">
-
-<figure class="project-figure"><img src="assets/img/farsight/techart/farsight-floating-icon.webp" alt="A floating icon on a door morphing from a dot into an eye" class="project-figure-image" decoding="async"></figure>
-
-<h3 class="project-section-title">The goal</h3>
-
+<h2 id="the-goal">The goal</h2>
 <p>I needed a way to show what you can interact with without covering the screen in UI. The idea was that hints stay small and quiet from far away, only show what they are as you walk up, and feel like they're actually in the room.</p>
-
-<h3 class="project-section-title">How it works</h3>
-
+<h2 id="how-it-works">How it works</h2>
 <p>Each icon's shape is drawn by a signed distance field shader, so it stays crisp at the sizes it's shown at. The shapes come from my icon atlas: an editor tool bakes plain white silhouettes into distance fields, one 256-pixel cell per icon. The icons are placed in the world next to their object instead of being drawn on top of the screen.</p>
-
-<h3 class="project-section-title">1. Dot to glyph</h3>
-
+<h3 id="1-dot-to-glyph">1. Dot to glyph</h3>
 <p>From 4 metres away you see a little dot. At 2 metres it starts to change: it grows into a ring, the ring thickens and fills in, and by 1 metre it has opened up into the icon for that action, like this eye on a door you can peek through. From 40 cm it fades, and by 10 cm it's gone, so it doesn't sit over the thing you're reaching for.</p>
-
-<figure class="project-figure"><img src="assets/img/farsight/icons/icon-distances.png" alt="A distance scale showing the icon hidden beyond 4 metres, a dot to 2 metres, morphing to 1 metre, the icon to 40 cm, and fading out by 10 cm" class="project-figure-image" loading="lazy" decoding="async"><figcaption>What you see at each distance.</figcaption></figure>
-
-<figure class="project-figure"><img src="assets/img/farsight/icons/morph-strip.png" alt="Icon morph stages in game: dot, ring, filling in, eye" class="project-figure-image" loading="lazy" decoding="async"><figcaption>In game: dot, ring, filling in, eye.</figcaption></figure>
-
-<figure class="project-figure"><img src="assets/img/farsight/icons/sdf-fields.png" alt="Distance field of a circle and of the eye glyph, with the edge marked in red" class="project-figure-image" loading="lazy" decoding="async"><figcaption>The two distance fields, the circle and the eye from my icon atlas. The red line is where the shape's edge falls.</figcaption></figure>
+<figure class="project-figure"><img alt="A distance scale showing the icon hidden beyond 4 metres, a dot to 2 metres, morphing to 1 metre, the icon to 40 cm, and fading out by 10 cm" class="project-figure-image" decoding="async" loading="lazy" src="assets/img/farsight/icons/icon-distances.png"/><figcaption>What you see at each distance.</figcaption></figure>
+<figure class="project-figure"><img alt="Icon morph stages in game: dot, ring, filling in, eye" class="project-figure-image" decoding="async" loading="lazy" src="assets/img/farsight/icons/morph-strip.png"/><figcaption>In game: dot, ring, filling in, eye.</figcaption></figure>
+<figure class="project-figure"><img alt="Distance field of a circle and of the eye glyph, with the edge marked in red" class="project-figure-image" decoding="async" loading="lazy" src="assets/img/farsight/icons/sdf-fields.png"/><figcaption>The two distance fields, the circle and the eye from my icon atlas. The red line is where the shape's edge falls.</figcaption></figure>
 <p>The shader blends the circle's distance value with the icon's. Since they're both distance fields, every step in between is a clean shape instead of two images fading over each other.</p>
 <p>For the hollow ring, the field is folded around its edge (the <code>abs</code> of the distance), which is the standard way to turn a solid shape into an outline. The fold is only on for the middle of the morph, so the finished icon is drawn as it was authored. Edges are smoothed using how fast the field changes from one pixel to the next (<code>fwidth</code>).</p>
-<figure class="project-figure"><img src="assets/img/farsight/icons/sdf-morph.png" alt="Five stages of the morph from the shader alone: dot, ring, thicker ring, filling in, eye" class="project-figure-image" loading="lazy" decoding="async"><figcaption>The same morph from the shader alone, with one extra step: dot, ring, thicker ring, filling in, eye.</figcaption></figure>
-<figure class="project-figure"><img src="assets/img/farsight/icons/sdf-morph.webp" alt="The full morph from dot to eye and back, animated" class="project-figure-image" loading="lazy" decoding="async"><figcaption>The full morph, rendered with a Python port of the shader and my icon atlas.</figcaption></figure>
+<figure class="project-figure"><img alt="Five stages of the morph from the shader alone: dot, ring, thicker ring, filling in, eye" class="project-figure-image" decoding="async" loading="lazy" src="assets/img/farsight/icons/sdf-morph.png"/><figcaption>The same morph from the shader alone, with one extra step: dot, ring, thicker ring, filling in, eye.</figcaption></figure>
+<figure class="project-figure"><img alt="The full morph from dot to eye and back, animated" class="project-figure-image" decoding="async" loading="lazy" src="assets/img/farsight/icons/sdf-morph.webp"/><figcaption>The full morph, rendered with a Python port of the shader and my icon atlas.</figcaption></figure>
 <p>In the game the shape is drawn into a small texture of its own, 192 pixels across, and only redrawn when the morph changes. That texture is shown through a second material that adds a sketchy wobble. The glow is a separate soft halo behind the shape, on a dark backing so it still reads against bright surfaces.</p>
-
-<h3 class="project-section-title">2. Living in the world</h3>
-
+<h3 id="2-living-in-the-world">2. Living in the world</h3>
 <p>Each icon is a small card facing the camera, sitting on its object and pulled 35 cm towards you so the object doesn't hide it. Since they're in the world, walls and whatever you're holding cover them naturally, so they don't pop in and out around corners.</p>
-
 <p>The card isn't a fixed size in the world. It's sized in screen pixels and grows as you get closer, with a minimum so the far dot never shrinks to nothing.</p>
-
 <p>Which stage an icon is in only depends on how far away you are, the same walking in as walking out. There's no line-of-sight check that could flicker, because the depth test already hides icons behind walls. The icons are also on a layer the <a href="Farsight_GameBoy.html">Game Boy camera</a> doesn't render, so they never end up in your photos.</p>
 
-</article><nav class="project-pagination" aria-label="Project navigation"><a href="Farsight_Footprints.html" class="project-pagination-link project-pagination-link--previous"><span class="project-pagination-label">Previous write-up</span><strong>Wet Footprint Decals</strong></a></nav>
-</div></section></main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <ul class="site-footer-links">
-        <li><a href="about.html">About me</a></li>
-        <li><a href="mailto:anchitsharma11@gmail.com">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/anchit-sh/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://anchitsh.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
-        <li><a href="https://twitter.com/NooriGames" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-      </ul>
-      <p class="site-footer-copy">&copy; 2026 Anchit Sharma</p>
-    </div>
-  </footer>
-
-  <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/jquery/jquery.min.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/jquery.easing/jquery.easing.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/owl.carousel/owl.carousel.min.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js?v=20261107144100"></script>
-
+<nav class="pager" aria-label="More breakdowns"><a href="Farsight_Milk.html"><span>← Previous</span>Procedural Milk Stream</a><a class="next" href="Farsight_Drawing.html"><span>Next →</span>Texture Painting</a></nav>
+</article>
+</div>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Anchit Sharma · Unity engineer &amp; technical artist · India (IST), remote</div>
+<ul>
+<li><a href="mailto:anchitsharma11@gmail.com">Email</a></li>
+<li><a href="https://www.linkedin.com/in/anchit-sh/" rel="noopener">LinkedIn</a></li>
+<li><a href="https://anchitsh.itch.io/" rel="noopener">itch.io</a></li>
+<li><a href="https://twitter.com/NooriGames" rel="noopener">X</a></li>
+</ul></div></footer>
+<script>
+document.querySelectorAll('.ba').forEach(function (el) {
+  var after = el.querySelector('.after'), bar = el.querySelector('.bar');
+  function set(x) { var r = el.getBoundingClientRect(); var p = Math.min(100, Math.max(0, (x - r.left) / r.width * 100));
+    after.style.clipPath = 'inset(0 0 0 ' + p + '%)'; bar.style.left = p + '%'; }
+  var down = false;
+  el.addEventListener('pointerdown', function (e) { down = true; set(e.clientX); });
+  window.addEventListener('pointerup', function () { down = false; });
+  el.addEventListener('pointermove', function (e) { if (down || e.pointerType === 'mouse') set(e.clientX); });
+});
+</script>
 </body>
-
 </html>

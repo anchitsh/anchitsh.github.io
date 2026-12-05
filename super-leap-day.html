@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Leap Day · Nitrome · Anchit Sharma</title>
+<meta name="description" content="Unity/C# programmer at Nitrome on Super Leap Day for Apple Arcade: gameplay, level generation, enemies, shaders and UI.">
+<meta property="og:title" content="Super Leap Day · Nitrome · Anchit Sharma">
+<meta property="og:description" content="Unity/C# programmer at Nitrome on Super Leap Day for Apple Arcade: gameplay, level generation, enemies, shaders and UI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anchitsh.github.io/super-leap-day.html">
+<meta property="og:image" content="https://anchitsh.github.io/assets/img/sld-temple.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anchitsh.github.io/super-leap-day.html">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Anchit Sharma <span>· Unity engineer &amp; technical artist</span></a>
+<nav class="nav" aria-label="Main">
+<a href="index.html#work" aria-current="page">Work</a>
+<a href="Farsight.html#breakdowns" class="opt">Tech art</a>
+<a href="index.html#experiments" class="opt">Experiments</a>
+<a href="index.html#contact">Contact</a>
+</nav></div></header>
+<main id="main"><div class="wrap">
+<div class="cs-head">
+<a class="crumb" href="index.html#work">← Work</a>
+<div class="eyebrow">Commercial case study · Shipped</div>
+<h1>Super Leap Day</h1>
+<p class="lede">A one-button platformer from Nitrome with a new level every day, launched on Apple Arcade in August 2021. I joined on a three-month contract in April 2021 that was extended to twenty months, working remotely from India with Nitrome's London team through launch and post-launch updates.</p>
+<dl class="facts">
+<div><dt>Role</dt><dd>Unity / C# Programmer</dd></div>
+<div><dt>Studio · Dates</dt><dd>Nitrome (London, remote) · Apr 2021 to Nov 2022</dd></div>
+<div><dt>Tech</dt><dd>Unity · C# · HLSL</dd></div>
+<div><dt>Platforms</dt><dd>Apple Arcade: iPhone, iPad, Mac, Apple TV</dd></div>
+</dl>
+<figure class="hero-media"><img src="assets/img/sld-temple.jpg" alt="Super Leap Day temple level" decoding="async"></figure>
+</div>
+<div class="cs">
+<aside class="toc" aria-label="On this page"><a href="#context">Context</a><a href="#work">What I built</a><a href="#takeaways">What it taught me</a></aside>
+<article class="prose">
+<h2 id="context">Context</h2>
+<p>Super Leap Day is the sequel to Nitrome's Leap Day. The player only controls jumping, so all the challenge comes from level layout, enemies and obstacles, and because there's a new level every day, that content has to hold up day after day without hand-checking each one. The sequel added sideways travel between areas, slopes and grabbable items on top of the original's climb.</p>
+
+<h2 id="work">What I built</h2>
+<ul>
+<li><strong>Gameplay features</strong> across levels, enemies, obstacles and environments.</li>
+<li><strong>Level generation work</strong> for the daily levels.</li>
+<li><strong>Shader effects in HLSL</strong> for specific visual moments.</li>
+<li><strong>UI screens and interaction flows.</strong></li>
+<li><strong>Post-launch updates</strong> after the Apple Arcade release.</li>
+</ul>
+<div class="gallery">
+<img src="assets/img/sld-space.jpg" alt="Super Leap Day space level" loading="lazy">
+<img src="assets/img/sld-ice.jpg" alt="Super Leap Day ice level" loading="lazy">
+<img src="assets/img/sld-credits.jpg" alt="Super Leap Day credits" loading="lazy">
+</div>
+
+<h2 id="takeaways">What it taught me</h2>
+<p>Working inside an established studio's codebase and standards, remotely and across time zones, on a game where every new piece of content multiplies across every future day. Nitrome extended a three-month contract to twenty months.</p>
+<p><a href="https://apps.apple.com/app/super-leap-day/id1525344288" rel="noopener">Super Leap Day on the App Store</a></p>
+<div class="pager"><a href="fears-to-fathom.html"><span>← Previous case study</span>Fears to Fathom</a><a class="next" href="index.html#experiments"><span>More →</span>Experiments &amp; jams</a></div>
+</article></div>
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Anchit Sharma · Unity engineer &amp; technical artist · India (IST), remote</div>
+<ul>
+<li><a href="mailto:anchitsharma11@gmail.com">Email</a></li>
+<li><a href="https://www.linkedin.com/in/anchit-sh/" rel="noopener">LinkedIn</a></li>
+<li><a href="https://anchitsh.itch.io/" rel="noopener">itch.io</a></li>
+<li><a href="https://twitter.com/NooriGames" rel="noopener">X</a></li>
+</ul></div></footer>
+<script>
+document.querySelectorAll('.ba').forEach(function (el) {
+  var after = el.querySelector('.after'), bar = el.querySelector('.bar');
+  function set(x) { var r = el.getBoundingClientRect(); var p = Math.min(100, Math.max(0, (x - r.left) / r.width * 100));
+    after.style.clipPath = 'inset(0 0 0 ' + p + '%)'; bar.style.left = p + '%'; }
+  var down = false;
+  el.addEventListener('pointerdown', function (e) { down = true; set(e.clientX); });
+  window.addEventListener('pointerup', function () { down = false; });
+  el.addEventListener('pointermove', function (e) { if (down || e.pointerType === 'mouse') set(e.clientX); });
+});
+</script>
+</body>
+</html>
