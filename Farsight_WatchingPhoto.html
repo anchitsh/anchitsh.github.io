@@ -67,21 +67,23 @@
 <dd>Unity URP, HLSL, C#</dd>
 </dl></header><article class="project-copy project-writeup">
 
-<figure class="project-figure"><img src="assets/img/farsight/techart/farsight-watching-eyes.webp" alt="Player view of the photo next to a close-up of the eyes following" class="project-figure-image" decoding="async"><figcaption>Player view on the left, a flat-lit close-up of the face on the right.</figcaption></figure>
+<figure class="project-figure"><img src="assets/img/farsight/techart/farsight-watching-eyes.webp" alt="Player view of the photo next to a close-up of the eyes following" class="project-figure-image" decoding="async"><figcaption>Player view on the left, a flat-lit close-up of the face on the right. For the clip the eyes follow all the time and faster than normal, so you can see them move.</figcaption></figure>
 
 <h3 class="project-section-title">The goal</h3>
 
-<p>There's a photo in the house whose eyes follow you around. We didn't want you to see the pupils sliding, because that's not scary. Instead, if you look right at it, it's just a normal photo. But look away and back again, and the eyes are already on you.</p>
+<p>There's a photo in the house whose eyes follow you around. We didn't want you to catch the pupils sliding, because that's not scary. So if you look right at it, it's just a normal photo and the eyes hold still. They only move when the photo is in the corner of your eye or out of view, and slowly enough that you don't notice. Look away and back again, and the eyes are already on you.</p>
 
 <p>It also had to fit the room. If the eyes didn't have the same lighting and fog as the rest of the photo, they'd look stuck on.</p>
 
 <h3 class="project-section-title">How it works</h3>
 
-<p>A C# script decides where the pupils should look and when they're allowed to move. A shader draws the photo a second time on top of itself and only changes the eyes.</p>
+<p>A C# script decides where the pupils should look and when they're allowed to move. A shader draws an overlay on top of the photo, using the photo's own mesh, that only changes the eyes.</p>
 
 <h3 class="project-section-title">1. Only moving when you look away</h3>
 
-<p>Every frame, the script checks how far the photo is from where you're looking. If it's within 18 degrees, the eyes don't move at all. If it's off to the side of your view, between 18 and 55 degrees, they creep towards you slowly. Once it's out of view, past 55, they move faster.</p>
+<p>Every frame, the script checks how far the photo is from where you're looking. If it's within 18 degrees, the eyes don't move at all. If it's off to the side of your view, between 18 and 55 degrees, they creep towards you slowly, at 0.12 of the iris radius per second. Once it's out of view, past 55 or behind you, they move five times faster. The angle is measured from the centre of your view, so the zones are cones, not the rectangle of the screen.</p>
+
+<p>The target for each pupil is the direction from that eye to the camera, flattened onto the photo and capped at just under half the iris radius.</p>
 
 <figure class="project-figure"><img src="assets/img/farsight/watching/eyes-zones.png" alt="Top-down view of the three angle zones around where you're looking" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Where the photo sits compared to where you're looking decides what the eyes are allowed to do.</figcaption></figure>
 <pre><code>float angle = Vector3.Angle(cam.transform.forward, toPhoto);
@@ -91,13 +93,18 @@ if (!watched) gaze[e] = Vector2.MoveTowards(gaze[e], target, speed * dt);</code>
 
 <h3 class="project-section-title">2. Repainting the eyes without losing the lighting</h3>
 
-<p>The trick is a multiply. The shader paints the eyes with the pupils moved, divides that by the photo's original colours, and multiplies the lit photo by the result. Everywhere outside the eyes that works out to 1, so nothing changes, and the new pupils keep exactly the lighting and fog the photo already had.</p>
+<p>The trick is a multiply. A lit pixel is the light times the photo's colour. So the shader paints the eyes with the pupils moved, divides that by the photo's original colours, and multiplies the lit photo by the result. That swaps the photo's colour and leaves the light alone:</p>
+<pre><code>lit × (new ÷ old) = light × old × (new ÷ old) = light × new</code></pre>
+<p>Outside the eyes the ratio is 1, so nothing changes. Inside, the new pupils get exactly the lighting the photo already had. Fog is only very close, because fog mixes in a colour instead of multiplying.</p>
 
-<figure class="project-figure"><img src="assets/img/farsight/watching/eyes-repaint.png" alt="The original photo, the eyes repainted looking left and right, and the multiply map" class="project-figure-image" loading="lazy" decoding="async"><figcaption>The original photo, pupils moved left, pupils moved right, and what the overlay multiplies by. Grey means unchanged, so everything outside the eyes stays exactly as it was.</figcaption></figure>
-<p>To move a pupil, the shader first paints over the original one with the colour of the eye around it, sampled from six points in a ring. Then it lightens the eye opening a little so the new pupil reads, and draws a near-black pupil at the new spot, kept inside the eye so it never gets cut off at the edge.</p>
-<p>One catch: a multiply can only brighten by 2x, which isn't enough to paint white eye over a dark iris. So we draw it twice, each time doing the square root of the change, which gets us up to 4x.</p>
+<figure class="project-figure"><img src="assets/img/farsight/watching/eyes-repaint.png" alt="The original photo, the eyes repainted looking left and right, and the multiply map" class="project-figure-image" loading="lazy" decoding="async"><figcaption>The original photo, pupils moved left, pupils moved right, and what the overlay multiplies by. Grey (0.5 in the shader's output) means unchanged, so everything outside the eyes stays exactly as it was.</figcaption></figure>
+<p>To move a pupil, the shader first paints over the original one with the colour of the eye around it, averaged from six points in a ring. Then it lightens the eye opening a little so the new pupil reads, and draws a near-black pupil at the new spot. Each eye is a hand-placed ellipse, and the pupil is kept inside it so it never gets cut off at the edge. With the eyes centred, the overlay changes nothing and you see the untouched photo.</p>
+<p>One catch: on an 8-bit target the overlay's output is clamped at 1, so a single pass can only brighten by 2x. That isn't enough to paint white eye over a dark iris. So the overlay is drawn twice. Each pass applies the square root of the change, and the two multiply back to the full change, up to 4x. On an HDR float target a single pass is enough, but the two-pass version also holds up with HDR off.</p>
+<p>In the shader that is two lines. The divisor is floored so near-black pixels don't divide by zero.</p>
+<pre><code>half3 f = clamp(col / max(orig, 0.004), 0.0, 4.0);
+return half4(sqrt(f) * 0.5, 1);   // 0.5 = unchanged</code></pre>
 
-<p>In the clip at the top, the eyes are set to follow all the time and faster than normal so you can see them move. In the game they only move when you're not looking. The still images were rendered with a Python port of the shader on the photo's texture.</p>
+<p>In the game the eyes only move when you're not looking. The still images were rendered with a Python port of the shader on the photo's texture.</p>
 
 </article><nav class="project-pagination" aria-label="Project navigation"><a href="Farsight_Floaters.html" class="project-pagination-link project-pagination-link--previous"><span class="project-pagination-label">Previous write-up</span><strong>Eye Floaters</strong></a><a href="Farsight_GameBoy.html" class="project-pagination-link project-pagination-link--next"><span class="project-pagination-label">Next write-up</span><strong>Game Boy Dither Shader</strong></a></nav>
 </div></section></main><!-- End #main -->
