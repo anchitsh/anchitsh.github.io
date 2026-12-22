@@ -238,6 +238,20 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   visibility: visible;
 }
 
+.about-copy p a,
+.about-copy li a {
+  color: #334f63;
+  text-decoration: underline;
+  text-decoration-color: #b0bac1;
+  text-underline-offset: 3px;
+}
+
+.about-copy p a:hover,
+.about-copy li a:hover {
+  color: #000;
+  text-decoration-color: #000;
+}
+
 .about-copy p {
   font-size: 17px;
   line-height: 1.75;
@@ -477,8 +491,17 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   color: #000;
 }
 
-.header-links a:hover {
+.header-links a:hover,
+.header-links a[aria-current="page"] {
   text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Sit the menu on the same line as the name */
+@media (min-width: 768px) {
+  .custom-navbar > .container {
+    align-items: baseline;
+  }
 }
 
 /*--------------------------------------------------------------
