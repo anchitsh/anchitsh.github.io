@@ -5,16 +5,16 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Tutorial - Platformer tips</title>
-  <meta content="Tutorial notes on 2D platformer game feel by Anchit Sharma." name="description">
-  <meta property="og:title" content="Tutorial - Platformer tips | Anchit Sharma">
-  <meta property="og:description" content="Tutorial notes on 2D platformer game feel by Anchit Sharma.">
+  <title>How to make a 2D platformer feel good | Anchit Sharma</title>
+  <meta content="How to make a 2D platformer feel good in Unity: acceleration, variable jumps, jump buffering, coyote time and corner correction." name="description">
+  <meta property="og:title" content="How to make a 2D platformer feel good | Anchit Sharma">
+  <meta property="og:description" content="How to make a 2D platformer feel good in Unity: acceleration, variable jumps, jump buffering, coyote time and corner correction.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anchitsh.github.io/platformer.html">
   <meta property="og:image" content="https://anchitsh.github.io/assets/img/platformer/1.gif">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tutorial - Platformer tips | Anchit Sharma">
-  <meta name="twitter:description" content="Tutorial notes on 2D platformer game feel by Anchit Sharma.">
+  <meta name="twitter:title" content="How to make a 2D platformer feel good | Anchit Sharma">
+  <meta name="twitter:description" content="How to make a 2D platformer feel good in Unity: acceleration, variable jumps, jump buffering, coyote time and corner correction.">
   <meta name="twitter:image" content="https://anchitsh.github.io/assets/img/platformer/1.gif">
   <link rel="canonical" href="https://anchitsh.github.io/platformer.html">
   <meta content="" name="keywords">
@@ -36,6 +36,12 @@
   <!-- Template Main CSS File -->
   <link href="assets/css/style.css?v=20261107144100" rel="stylesheet">
 
+  <style>
+    .project-figure figcaption { color: #5b6b76; font-size: 14px; line-height: 1.55; margin-top: 10px; text-align: center; }
+    .project-copy pre { background: #f1f3f4; border: 1px solid #d7dcdf; border-radius: 4px; color: #172b39; font-size: 13px; line-height: 1.55; margin: 0 0 28px; overflow-x: auto; padding: 16px 18px; }
+    .project-copy code { font-family: SFMono-Regular, Menlo, Consolas, monospace; }
+    .project-copy p code { background: #f1f3f4; border-radius: 3px; font-size: 14px; padding: 1px 5px; }
+  </style>
 </head>
 
 <body>
@@ -48,7 +54,7 @@
   </nav>
 
   <main id="main"><section class="section project-page"><div class="container project-shell">
-<a href="index.html#writing" class="project-back">Home</a><header class="project-header"><div class="project-heading"><h1>2D platformer game feel tips</h1></div>
+<a href="index.html#writing" class="project-back">Home</a><header class="project-header"><div class="project-heading"><h1>How to make a 2D platformer feel good</h1></div>
 <dl class="project-facts">
 <dt>Year:</dt>
 <dd>2019</dd>
@@ -56,42 +62,50 @@
 <dd>Tutorial</dd>
 <dt>Tech:</dt>
 <dd>Unity, C#</dd>
-</dl></header><article class="project-copy project-writeup"><p>Here are some tips to make your 2D platformer feel good.</p>
-<h3 class="project-section-title">Let's start from scratch</h3>
-<p>We have a square that moves left and right at a constant velocity and jumps to a constant height.</p>
-<figure class="project-figure"><img src="assets/img/platformer/1.gif" alt="2D Platformer game feel tips tutorial image - 1" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<h3 class="project-section-title">Fixing the basic movement</h3>
-<p>First, let's change the movement script so the character accelerates up to a max speed and decelerates when stopping.</p>
-<p>You can tweak these values (acceleration, deceleration, top speed) to get different feels. For example, if deceleration is too slow, it feels like the character is on ice.</p>
-<figure class="project-figure"><img src="assets/img/platformer/2.gif" alt="2D Platformer game feel tips tutorial image - 2" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<h3 class="project-section-title">Next up is fixing the jump</h3>
-<p>Jumping is the core mechanic of every platformer, and every game's jump is different.</p>
-<p>But the basic variables are:</p>
-<p><strong>jump height and jump duration (hang time)</strong></p>
-<p>These are controlled by the jump velocity and gravity, plus a fall multiplier. The fall multiplier increases the player's gravity by that amount while falling.</p>
-<p>We also want a variable jump, so the jump height depends on how long the button is held.</p>
-<figure class="project-figure"><img src="assets/img/platformer/3.gif" alt="2D Platformer game feel tips tutorial image - 3" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<p>Now that the basic controller is done, we can work more on the jump.</p>
-<h3 class="project-section-title">Jump input buffering</h3>
-<p>If the player presses jump just before landing, the character lands and does nothing. That feels like the game's fault and makes the controls feel unresponsive. The fix is to give the player a few grace frames before landing: if they press jump during those frames, the character jumps as soon as it lands.</p>
-<figure class="project-figure"><img src="assets/img/platformer/4.gif" alt="2D Platformer game feel tips tutorial image - 4" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<h3 class="project-section-title">Coyote time / ledge forgiveness</h3>
-<p>This one makes a huge difference and makes jumping between platforms much smoother. We give the player a few grace frames after walking off a platform, during which they can still jump.</p>
-<p>These two tricks can make a game feel much better, but it's also important not to go overboard and baby the player. Find the right balance for your platformer.</p>
-<figure class="project-figure"><img src="assets/img/platformer/5.gif" alt="2D Platformer game feel tips tutorial image - 5" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<h3 class="project-section-title">Corner correction</h3>
-<p>It's pretty annoying when the player tries to jump over a block, clips the corner, and falls. To fix this, we nudge the player past the corner.</p>
-<figure class="project-figure"><img src="assets/img/platformer/6.gif" alt="2D Platformer game feel tips tutorial image - 6" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<p>Corner correction gave me the most trouble. I struggled to find a good way to implement it in Unity.</p>
-<p>I ended up using raycasts from the player and the platform to find how much of the corner the player is hitting, then moving the player by that amount. There are probably better ways to do this, but it works, so I'm happy.</p>
-<figure class="project-figure"><img src="assets/img/platformer/7.gif" alt="2D Platformer game feel tips tutorial image - 7" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<p>There's a lot more you can do depending on your game's mechanics, like the dash in Celeste. But I wanted to test my new and improved character controller, so I made a test level and filled it with:</p>
-<ul><li>Ladders.</li><li>Soft platforms.</li><li>Moving platforms.</li><li>One-way platforms.</li><li>Bouncy platforms.</li></ul>
-<p>Then I just jumped around.</p>
-<figure class="project-figure"><img src="assets/img/platformer/8.gif" alt="2D Platformer game feel tips tutorial image - 8" class="project-figure-image" loading="lazy" decoding="async"></figure>
-<p>It was surprisingly fun!</p>
-<p>It's cool how fun it was without any story or specific mechanics.</p>
-<p>The project, with the basics above implemented, is <a href="https://github.com/anchitsh/platformer-demo">on GitHub</a>.</p></article><nav class="project-pagination" aria-label="Project navigation"><a href="butterflies.html" class="project-pagination-link project-pagination-link--next"><span class="project-pagination-label">Next write-up</span><strong>2D butterflies with Unity's particle system</strong></a></nav>
+</dl></header><article class="project-copy project-writeup"><p>This is a square. It can move left and right, and it can jump, and right now neither is any fun. There won't be any enemies, story or fancy art to help it out, so the movement has to do all the work.</p>
+<h3 class="project-section-title">The starting point</h3>
+<p>It moves at a constant speed and always jumps to the same height. It's at full speed as soon as you press a key, stops dead when you let go, and gets boring in about ten seconds.</p>
+<figure class="project-figure"><img src="assets/img/platformer/1.gif" alt="A square moving at constant speed and jumping to a fixed height" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Constant speed, fixed jump.</figcaption></figure>
+<h3 class="project-section-title">1. Movement</h3>
+<p>First, make the character accelerate up to a top speed, and decelerate when you let go of the key.</p>
+<p>You can tweak the acceleration, deceleration and top speed to get different feels. If the deceleration is too slow, it feels like the character is on ice.</p>
+<figure class="project-figure"><img src="assets/img/platformer/2.gif" alt="The square accelerating and slowing down along the ground" class="project-figure-image" loading="lazy" decoding="async"><figcaption>With acceleration and deceleration.</figcaption></figure>
+<h3 class="project-section-title">2. The jump</h3>
+<p>Just running around feels better already. Now for the jump.</p>
+<p>The height and duration of a jump are controlled by the jump velocity and gravity.</p>
+<p>If gravity stays the same for the whole jump, it feels floaty. So I change it in two places:</p>
+<ul><li>When the character is falling, gravity is 2.5 times stronger.</li><li>If the player lets go of jump on the way up, gravity doubles. A tap gives a small jump and holding the button gives a full one.</li></ul>
+<pre><code>if (rb.velocity.y &lt; 0)
+{
+    // falling
+    rb.velocity += Vector2.up * Physics2D.gravity * (fallMultiplier - 1) * Time.deltaTime;
+}
+else if (rb.velocity.y &gt; 0 &amp;&amp; !jumpHeld)
+{
+    // still rising, but the button has been released
+    rb.velocity += Vector2.up * Physics2D.gravity * (lowJumpMultiplier - 1) * Time.deltaTime;
+}</code></pre>
+<p>The <code>- 1</code> is there because Unity has already applied gravity once that step.</p>
+<figure class="project-figure"><img src="assets/img/platformer/3.gif" alt="The square making short and tall jumps" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Tap for a short hop, hold for a full jump.</figcaption></figure>
+<h3 class="project-section-title">3. Jump buffering</h3>
+<p>The square runs and jumps nicely now, but it can still feel unfair. The next three fix that.</p>
+<p>If the player presses jump just before landing, the character lands and does nothing. You know you pressed it, so you blame the game.</p>
+<p>To fix this, remember the press for a few frames. If the character lands in that time, it jumps.</p>
+<figure class="project-figure"><img src="assets/img/platformer/4.gif" alt="The square jumping again as soon as it lands" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Pressing jump just before landing.</figcaption></figure>
+<h3 class="project-section-title">4. Coyote time</h3>
+<p>Players like to jump from the very edge of a platform, and often press the button slightly too late. So let them jump for a few frames after they've walked off. It's named after Wile E. Coyote, who can run off a cliff and not fall until he looks down. This makes a huge difference when jumping between platforms.</p>
+<figure class="project-figure"><img src="assets/img/platformer/5.gif" alt="The square jumping just after leaving the edge of a platform" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Jumping just after leaving the ledge.</figcaption></figure>
+<p>I use 10 frames for both jump buffering and coyote time, which is about 0.17 seconds at 60 fps. It's better to time them in seconds, so they don't change with the frame rate. Don't make them too long either, or you end up babying the player.</p>
+<h3 class="project-section-title">5. Corner correction</h3>
+<p>It's pretty annoying when you try to jump past a block, clip its corner and fall. To fix this, nudge the character sideways when it only just hits the corner, so the jump carries on.</p>
+<figure class="project-figure"><img src="assets/img/platformer/6.gif" alt="The square slipping past the corner of a platform while jumping" class="project-figure-image" loading="lazy" decoding="async"><figcaption>The square gets nudged past the corner.</figcaption></figure>
+<p>This one gave me the most trouble. I ended up using raycasts from the player and the platform to find how much of the corner the player is hitting, then moving the player by that amount. There are probably better ways to do it, but it works.</p>
+<figure class="project-figure"><img src="assets/img/platformer/7.gif" alt="Debug view with rays drawn on the player and the platform edges" class="project-figure-image" loading="lazy" decoding="async"><figcaption>Debug view of the raycasts.</figcaption></figure>
+<h3 class="project-section-title">Test level</h3>
+<p>To test the controller, I made a level with ladders and soft, moving, one-way and bouncy platforms, and just jumped around.</p>
+<figure class="project-figure"><img src="assets/img/platformer/8.gif" alt="The square jumping through a test level" class="project-figure-image" loading="lazy" decoding="async"><figcaption>The test level.</figcaption></figure>
+<p>It was surprisingly fun. There's no story and nothing to do in there, and it's still just a square, but now I like moving it around.</p>
+<p>The <a href="https://github.com/anchitsh/platformer-demo">Unity project is on GitHub</a>. It has everything here except corner correction.</p></article><nav class="project-pagination" aria-label="Project navigation"><a href="butterflies.html" class="project-pagination-link project-pagination-link--next"><span class="project-pagination-label">Next write-up</span><strong>2D butterflies with Unity's particle system</strong></a></nav>
 </div></section></main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
