@@ -238,8 +238,13 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   visibility: visible;
 }
 
+.page-title {
+  font-size: 1.75rem;
+}
+
 .about-copy p a,
-.about-copy li a {
+.about-copy li a,
+.about-copy h2 a {
   color: #334f63;
   text-decoration: underline;
   text-decoration-color: #b0bac1;
@@ -247,7 +252,8 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 
 .about-copy p a:hover,
-.about-copy li a:hover {
+.about-copy li a:hover,
+.about-copy h2 a:hover {
   color: #000;
   text-decoration-color: #000;
 }
